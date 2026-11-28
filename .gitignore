@@ -47,3 +47,5 @@ data/real/onchain/yam/history/checkpoint.json
 # Generated ABM experiment outputs
 data/simulated/
 outputs/
+
+*.py.bak_step427
