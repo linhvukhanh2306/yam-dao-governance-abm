@@ -1,0 +1,8 @@
+{
+  "rows": 21,
+  "unique_voters": 21,
+  "total_vp": 286653.5335327925,
+  "gini_voters": 0.9064002230654034,
+  "hhi_voters": 0.5005249698720972,
+  "scope": "single_snapshot_proposal"
+}

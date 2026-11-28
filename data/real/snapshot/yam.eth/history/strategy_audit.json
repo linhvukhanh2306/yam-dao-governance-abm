@@ -1,0 +1,766 @@
+{
+  "source": "https://hub.snapshot.org/graphql",
+  "proposals": [
+    {
+      "id": "0xaee9727ec0319e77da7ac49d5e4db631a75fb034aa27748e688c4bfb8458c349",
+      "title": "YIP-210 Finalizing YIP-114 and implementing a rebalancing framework. ",
+      "snapshot": 17102243,
+      "network": "1",
+      "strategies": [
+        {
+          "name": "contract-call",
+          "network": "1",
+          "params": {
+            "symbol": "YAM LP",
+            "address": "0xc32f9b0292965c5dd4a0ea1abfcc1f5a36d66986",
+            "decimals": 24,
+            "methodABI": {
+              "name": "getCurrentVotes",
+              "type": "function",
+              "inputs": [
+                {
+                  "name": "owner",
+                  "type": "address",
+                  "internalType": "address"
+                }
+              ],
+              "outputs": [
+                {
+                  "name": "",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                }
+              ],
+              "payable": false,
+              "constant": false,
+              "stateMutability": "nonpayable"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "0x617192f236033eac7439ec0b3ef8765c7b5eaf4279609ff02b195fb248ca20a8",
+      "title": "Removal of 0xE from Guardian Multisig and Operations Multisig",
+      "snapshot": 16735902,
+      "network": "1",
+      "strategies": [
+        {
+          "name": "contract-call",
+          "network": "1",
+          "params": {
+            "symbol": "YAM LP",
+            "address": "0xc32f9b0292965c5dd4a0ea1abfcc1f5a36d66986",
+            "decimals": 24,
+            "methodABI": {
+              "name": "getCurrentVotes",
+              "type": "function",
+              "inputs": [
+                {
+                  "name": "owner",
+                  "type": "address",
+                  "internalType": "address"
+                }
+              ],
+              "outputs": [
+                {
+                  "name": "",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                }
+              ],
+              "payable": false,
+              "constant": false,
+              "stateMutability": "nonpayable"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "0x7e4a82c045f51625d9d707b09214b77f95ad4697ba06aa5ed9737e662afe5eeb",
+      "title": "0xE needs to give access to all yam.finance infrastructure to active yam team members that have history of supporting yam. ",
+      "snapshot": 16492331,
+      "network": "1",
+      "strategies": [
+        {
+          "name": "contract-call",
+          "network": "1",
+          "params": {
+            "symbol": "YAM LP",
+            "address": "0xc32f9b0292965c5dd4a0ea1abfcc1f5a36d66986",
+            "decimals": 24,
+            "methodABI": {
+              "name": "getCurrentVotes",
+              "type": "function",
+              "inputs": [
+                {
+                  "name": "owner",
+                  "type": "address",
+                  "internalType": "address"
+                }
+              ],
+              "outputs": [
+                {
+                  "name": "",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                }
+              ],
+              "payable": false,
+              "constant": false,
+              "stateMutability": "nonpayable"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "0x3a9fde3ecd262cf9fa900f60185df87015b167b76cc8862a6ede97b8e634ef00",
+      "title": "Long Live Yam",
+      "snapshot": 16162448,
+      "network": "1",
+      "strategies": [
+        {
+          "name": "contract-call",
+          "network": "1",
+          "params": {
+            "symbol": "YAM LP",
+            "address": "0xc32f9b0292965c5dd4a0ea1abfcc1f5a36d66986",
+            "decimals": 24,
+            "methodABI": {
+              "name": "getCurrentVotes",
+              "type": "function",
+              "inputs": [
+                {
+                  "name": "owner",
+                  "type": "address",
+                  "internalType": "address"
+                }
+              ],
+              "outputs": [
+                {
+                  "name": "",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                }
+              ],
+              "payable": false,
+              "constant": false,
+              "stateMutability": "nonpayable"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "0x2d05c00a62bcf549c0c2aca1a790f2058db647166deba417cd93b81953169ccb",
+      "title": "Yam Core Development Fund",
+      "snapshot": 16162436,
+      "network": "1",
+      "strategies": [
+        {
+          "name": "contract-call",
+          "network": "1",
+          "params": {
+            "symbol": "YAM LP",
+            "address": "0xc32f9b0292965c5dd4a0ea1abfcc1f5a36d66986",
+            "decimals": 24,
+            "methodABI": {
+              "name": "getCurrentVotes",
+              "type": "function",
+              "inputs": [
+                {
+                  "name": "owner",
+                  "type": "address",
+                  "internalType": "address"
+                }
+              ],
+              "outputs": [
+                {
+                  "name": "",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                }
+              ],
+              "payable": false,
+              "constant": false,
+              "stateMutability": "nonpayable"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "0xa5203245338aeab3b5e4141e82282c600acdba14788af7b5852eb13da2d2b42a",
+      "title": "E Retroactive Comp",
+      "snapshot": 16162434,
+      "network": "1",
+      "strategies": [
+        {
+          "name": "contract-call",
+          "network": "1",
+          "params": {
+            "symbol": "YAM LP",
+            "address": "0xc32f9b0292965c5dd4a0ea1abfcc1f5a36d66986",
+            "decimals": 24,
+            "methodABI": {
+              "name": "getCurrentVotes",
+              "type": "function",
+              "inputs": [
+                {
+                  "name": "owner",
+                  "type": "address",
+                  "internalType": "address"
+                }
+              ],
+              "outputs": [
+                {
+                  "name": "",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                }
+              ],
+              "payable": false,
+              "constant": false,
+              "stateMutability": "nonpayable"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "0x376c47244d414ffc7aa2cc0ffdf563f31842b90df74604551c9bc052f80d1844",
+      "title": "[Fixed] YAM Redemption",
+      "snapshot": 16107510,
+      "network": "1",
+      "strategies": [
+        {
+          "name": "contract-call",
+          "network": "1",
+          "params": {
+            "symbol": "YAM LP",
+            "address": "0xc32f9b0292965c5dd4a0ea1abfcc1f5a36d66986",
+            "decimals": 24,
+            "methodABI": {
+              "name": "getCurrentVotes",
+              "type": "function",
+              "inputs": [
+                {
+                  "name": "owner",
+                  "type": "address",
+                  "internalType": "address"
+                }
+              ],
+              "outputs": [
+                {
+                  "name": "",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                }
+              ],
+              "payable": false,
+              "constant": false,
+              "stateMutability": "nonpayable"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "0x714af9e0c378f0e8c82267eded4e3f5abae978d2c2a02e4d858754c938ba9a72",
+      "title": "YAM Redemption",
+      "snapshot": 16093458,
+      "network": "1",
+      "strategies": [
+        {
+          "name": "contract-call",
+          "network": "1",
+          "params": {
+            "symbol": "YAM LP",
+            "address": "0xc32f9b0292965c5dd4a0ea1abfcc1f5a36d66986",
+            "decimals": 24,
+            "methodABI": {
+              "name": "getCurrentVotes",
+              "type": "function",
+              "inputs": [
+                {
+                  "name": "owner",
+                  "type": "address",
+                  "internalType": "address"
+                }
+              ],
+              "outputs": [
+                {
+                  "name": "",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                }
+              ],
+              "payable": false,
+              "constant": false,
+              "stateMutability": "nonpayable"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "0x3a076b285ff586ee9159937a7370d5498347ea3a15995137154f1d66b5b5e01b",
+      "title": "Redemption",
+      "snapshot": 15974975,
+      "network": "1",
+      "strategies": [
+        {
+          "name": "contract-call",
+          "network": "1",
+          "params": {
+            "symbol": "YAM LP",
+            "address": "0xc32f9b0292965c5dd4a0ea1abfcc1f5a36d66986",
+            "decimals": 24,
+            "methodABI": {
+              "name": "getCurrentVotes",
+              "type": "function",
+              "inputs": [
+                {
+                  "name": "owner",
+                  "type": "address",
+                  "internalType": "address"
+                }
+              ],
+              "outputs": [
+                {
+                  "name": "",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                }
+              ],
+              "payable": false,
+              "constant": false,
+              "stateMutability": "nonpayable"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "0x69ba310a132ba3bfa6b4a98a0c0f07a7aeb03ced3a2aae52cc711e663a1f35c1",
+      "title": "Long Live Yam",
+      "snapshot": 15956443,
+      "network": "1",
+      "strategies": [
+        {
+          "name": "contract-call",
+          "network": "1",
+          "params": {
+            "symbol": "YAM LP",
+            "address": "0xc32f9b0292965c5dd4a0ea1abfcc1f5a36d66986",
+            "decimals": 24,
+            "methodABI": {
+              "name": "getCurrentVotes",
+              "type": "function",
+              "inputs": [
+                {
+                  "name": "owner",
+                  "type": "address",
+                  "internalType": "address"
+                }
+              ],
+              "outputs": [
+                {
+                  "name": "",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                }
+              ],
+              "payable": false,
+              "constant": false,
+              "stateMutability": "nonpayable"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "0xaf9f9c36adb15c898638cdbfbda8a30ca5afdfd184ce69bf447411e4546a6d20",
+      "title": "Yam Core Development Fund",
+      "snapshot": 15956430,
+      "network": "1",
+      "strategies": [
+        {
+          "name": "contract-call",
+          "network": "1",
+          "params": {
+            "symbol": "YAM LP",
+            "address": "0xc32f9b0292965c5dd4a0ea1abfcc1f5a36d66986",
+            "decimals": 24,
+            "methodABI": {
+              "name": "getCurrentVotes",
+              "type": "function",
+              "inputs": [
+                {
+                  "name": "owner",
+                  "type": "address",
+                  "internalType": "address"
+                }
+              ],
+              "outputs": [
+                {
+                  "name": "",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                }
+              ],
+              "payable": false,
+              "constant": false,
+              "stateMutability": "nonpayable"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "0x949864fb08d32db705123bac0067e938b89a6f4e5b692ad9fc5a0cc9be2540f2",
+      "title": "Redemption related updates",
+      "snapshot": 15956154,
+      "network": "1",
+      "strategies": [
+        {
+          "name": "contract-call",
+          "network": "1",
+          "params": {
+            "symbol": "YAM LP",
+            "address": "0xc32f9b0292965c5dd4a0ea1abfcc1f5a36d66986",
+            "decimals": 24,
+            "methodABI": {
+              "name": "getCurrentVotes",
+              "type": "function",
+              "inputs": [
+                {
+                  "name": "owner",
+                  "type": "address",
+                  "internalType": "address"
+                }
+              ],
+              "outputs": [
+                {
+                  "name": "",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                }
+              ],
+              "payable": false,
+              "constant": false,
+              "stateMutability": "nonpayable"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "0xf0f2606c06092f265a8b59dd3de7d9ac582ea9fa16f12124a24a3e3be43b96b9",
+      "title": "E Retroactive Comp",
+      "snapshot": 15956118,
+      "network": "1",
+      "strategies": [
+        {
+          "name": "contract-call",
+          "network": "1",
+          "params": {
+            "symbol": "YAM LP",
+            "address": "0xc32f9b0292965c5dd4a0ea1abfcc1f5a36d66986",
+            "decimals": 24,
+            "methodABI": {
+              "name": "getCurrentVotes",
+              "type": "function",
+              "inputs": [
+                {
+                  "name": "owner",
+                  "type": "address",
+                  "internalType": "address"
+                }
+              ],
+              "outputs": [
+                {
+                  "name": "",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                }
+              ],
+              "payable": false,
+              "constant": false,
+              "stateMutability": "nonpayable"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "0x1db960e54e07a0057c97083825b95a58b52d272e27229c468c49fe763ab8c3ee",
+      "title": "YIP-202: YAM Governance Attacks - Guardian Multisig Update Proposal",
+      "snapshot": 15757479,
+      "network": "1",
+      "strategies": [
+        {
+          "name": "contract-call",
+          "network": "1",
+          "params": {
+            "symbol": "YAM LP",
+            "address": "0xc32f9b0292965c5dd4a0ea1abfcc1f5a36d66986",
+            "decimals": 24,
+            "methodABI": {
+              "name": "getCurrentVotes",
+              "type": "function",
+              "inputs": [
+                {
+                  "name": "owner",
+                  "type": "address",
+                  "internalType": "address"
+                }
+              ],
+              "outputs": [
+                {
+                  "name": "",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                }
+              ],
+              "payable": false,
+              "constant": false,
+              "stateMutability": "nonpayable"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "0x3db446c52f54bba28b95551dfa8f55ca0a9fda868dbec04d37a46467eb3fc1bf",
+      "title": "Pro-Rata: The Great Yamdemption [ Charity Signaling Only ]",
+      "snapshot": 15742556,
+      "network": "1",
+      "strategies": [
+        {
+          "name": "contract-call",
+          "network": "1",
+          "params": {
+            "symbol": "YAM LP",
+            "address": "0xc32f9b0292965c5dd4a0ea1abfcc1f5a36d66986",
+            "decimals": 24,
+            "methodABI": {
+              "name": "getCurrentVotes",
+              "type": "function",
+              "inputs": [
+                {
+                  "name": "owner",
+                  "type": "address",
+                  "internalType": "address"
+                }
+              ],
+              "outputs": [
+                {
+                  "name": "",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                }
+              ],
+              "payable": false,
+              "constant": false,
+              "stateMutability": "nonpayable"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "0x38c6e48be58c03da0546b0d4a648d4228cf12e195c53b67a3798a73d3f2578b0",
+      "title": " YIP-201 The Great Yamdemption Revised by Feddas",
+      "snapshot": 15726934,
+      "network": "1",
+      "strategies": [
+        {
+          "name": "contract-call",
+          "network": "1",
+          "params": {
+            "symbol": "YAM LP",
+            "address": "0xc32f9b0292965c5dd4a0ea1abfcc1f5a36d66986",
+            "decimals": 24,
+            "methodABI": {
+              "name": "getCurrentVotes",
+              "type": "function",
+              "inputs": [
+                {
+                  "name": "owner",
+                  "type": "address",
+                  "internalType": "address"
+                }
+              ],
+              "outputs": [
+                {
+                  "name": "",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                }
+              ],
+              "payable": false,
+              "constant": false,
+              "stateMutability": "nonpayable"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "0xe2b29b6ed210b7737c1e397b9a9449035f265475c152986182d29588f1571232",
+      "title": "The Great Yamdemption [ Charity Signaling Only ]",
+      "snapshot": 15713088,
+      "network": "1",
+      "strategies": [
+        {
+          "name": "contract-call",
+          "network": "1",
+          "params": {
+            "symbol": "YAM LP",
+            "address": "0xc32f9b0292965c5dd4a0ea1abfcc1f5a36d66986",
+            "decimals": 24,
+            "methodABI": {
+              "name": "getCurrentVotes",
+              "type": "function",
+              "inputs": [
+                {
+                  "name": "owner",
+                  "type": "address",
+                  "internalType": "address"
+                }
+              ],
+              "outputs": [
+                {
+                  "name": "",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                }
+              ],
+              "payable": false,
+              "constant": false,
+              "stateMutability": "nonpayable"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "0x65dfb1ee046e6ec37f7b39643d73a4b43153ba3c547588dec16dd0f0c2c9ab16",
+      "title": "Determination of Fair Rate for Re-Org Work Done in September",
+      "snapshot": 15668619,
+      "network": "1",
+      "strategies": [
+        {
+          "name": "contract-call",
+          "network": "1",
+          "params": {
+            "symbol": "YAM LP",
+            "address": "0xc32f9b0292965c5dd4a0ea1abfcc1f5a36d66986",
+            "decimals": 24,
+            "methodABI": {
+              "name": "getCurrentVotes",
+              "type": "function",
+              "inputs": [
+                {
+                  "name": "owner",
+                  "type": "address",
+                  "internalType": "address"
+                }
+              ],
+              "outputs": [
+                {
+                  "name": "",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                }
+              ],
+              "payable": false,
+              "constant": false,
+              "stateMutability": "nonpayable"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "0x921fee2d0a94984e28fa95c625e4ac6882b33ab999201042b335df92546d9930",
+      "title": "Payment for UMA Delegated Voting Work",
+      "snapshot": 15668513,
+      "network": "1",
+      "strategies": [
+        {
+          "name": "contract-call",
+          "network": "1",
+          "params": {
+            "symbol": "YAM LP",
+            "address": "0xc32f9b0292965c5dd4a0ea1abfcc1f5a36d66986",
+            "decimals": 24,
+            "methodABI": {
+              "name": "getCurrentVotes",
+              "type": "function",
+              "inputs": [
+                {
+                  "name": "owner",
+                  "type": "address",
+                  "internalType": "address"
+                }
+              ],
+              "outputs": [
+                {
+                  "name": "",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                }
+              ],
+              "payable": false,
+              "constant": false,
+              "stateMutability": "nonpayable"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "0x653cb25d654db107a274bc0fc0c906bc0ed5578fd5ca4e63dd378c62bceb69d4",
+      "title": "Remove 0xE from all YAM related multisigs and all YAM accounts. ",
+      "snapshot": 15628569,
+      "network": "1",
+      "strategies": [
+        {
+          "name": "contract-call",
+          "network": "1",
+          "params": {
+            "symbol": "YAM LP",
+            "address": "0xc32f9b0292965c5dd4a0ea1abfcc1f5a36d66986",
+            "decimals": 24,
+            "methodABI": {
+              "name": "getCurrentVotes",
+              "type": "function",
+              "inputs": [
+                {
+                  "name": "owner",
+                  "type": "address",
+                  "internalType": "address"
+                }
+              ],
+              "outputs": [
+                {
+                  "name": "",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                }
+              ],
+              "payable": false,
+              "constant": false,
+              "stateMutability": "nonpayable"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

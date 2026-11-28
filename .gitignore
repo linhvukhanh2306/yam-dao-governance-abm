@@ -1,0 +1,44 @@
+
+# Python virtual environment
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# IDE and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Temporary files and logs
+*.log
+*.tmp
+*.bak
+
+# Generated reports and temporary data
+data/tmp/
+data/temp/
+data/cache/
+outputs/tmp/
+
+
+# Local collection progress
+data/real/onchain/yam/history/checkpoint.json
+
+# Local secrets
+.env
+.env.*
+!.env.example

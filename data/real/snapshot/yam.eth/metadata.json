@@ -1,0 +1,10 @@
+{
+  "source": "https://hub.snapshot.org/graphql",
+  "space": "yam.eth",
+  "proposal_id": "0xaee9727ec0319e77da7ac49d5e4db631a75fb034aa27748e688c4bfb8458c349",
+  "collected_at_utc": "2026-11-26T10:41:59.925329+00:00",
+  "proposal_snapshot": 17102243,
+  "votes_downloaded": 21,
+  "data_class": "observed",
+  "note": "Votes của một proposal. Chưa có mạng ủy quyền hoặc danh sách toàn bộ người đủ điều kiện biểu quyết."
+}

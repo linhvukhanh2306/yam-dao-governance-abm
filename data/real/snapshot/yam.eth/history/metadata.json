@@ -1,0 +1,9 @@
+{
+  "space": "yam.eth",
+  "source": "https://hub.snapshot.org/graphql",
+  "collected_at_utc": "2026-11-26T10:45:27.051390+00:00",
+  "proposals_requested": 20,
+  "proposals_analyzed": 20,
+  "failed": [],
+  "data_class": "observed"
+}

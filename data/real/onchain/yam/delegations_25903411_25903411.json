@@ -1,0 +1,14 @@
+{
+  "source": "Ethereum Mainnet",
+  "rpc": "https://rpc.mevblocker.io",
+  "contract": "0x0AaCfbeC6a24756c20D41914F2caba817C0d8521",
+  "event_signature": "DelegateChanged(address,address,address)",
+  "topic0": "0x3134e8a2e6d97e929a7e54011ea5485d7d196dd5f0ba4d4ef95803e8e3fc257f",
+  "from_block": 25903411,
+  "to_block": 25903411,
+  "events_collected": 1,
+  "scan_complete": true,
+  "collected_at_utc": "2026-11-26T18:00:16.000067+00:00",
+  "data_class": "observed_onchain",
+  "note": "Only events in the specified block range. Not a complete delegation state."
+}
