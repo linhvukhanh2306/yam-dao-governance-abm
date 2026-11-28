@@ -51,6 +51,88 @@ def calculate_voting_power(members):
 
     return power
 
+def calculate_direct_voting_power(members):
+    """
+    Mô hình ủy quyền trực tiếp một cấp.
+
+    A: Tự biểu quyết.
+    D: Chỉ định người nhận quyền trực tiếp.
+    N: Không tạo phiếu hợp lệ trong mô hình.
+
+    Không tự động chuyển tiếp A -> B -> C.
+    """
+
+    power = {name: 0.0 for name in members}
+
+    for name, member in members.items():
+        if member.strategy == "A":
+            power[name] += member.tokens
+
+        elif member.strategy == "N":
+            continue
+
+        elif member.strategy == "D":
+            target = member.delegate_to
+
+            if target is None or target not in members:
+                continue
+
+            # Tự ủy quyền = tự giữ quyền biểu quyết.
+            if target == name:
+                power[name] += member.tokens
+
+            else:
+                # Chuyển quyền của người ủy quyền
+                # đến đúng địa chỉ được chỉ định.
+                # Không đi tiếp qua đại diện của target.
+                power[target] += member.tokens
+
+        else:
+            raise ValueError(
+                f"Invalid strategy: {member.strategy}"
+            )
+
+    return power
+
+
+def calculate_available_voting_power(members):
+    """
+    Tính quyền biểu quyết có thể sử dụng theo cơ chế
+    ủy quyền trực tiếp một cấp.
+
+    A: Giữ quyền ở chính mình.
+    D: Phân bổ quyền cho địa chỉ được chỉ định.
+    N: Giữ quyền ở chính mình nhưng chưa bỏ phiếu.
+
+    Hàm không quyết định ai thực sự đi bỏ phiếu.
+    """
+
+    power = {name: 0.0 for name in members}
+
+    for name, member in members.items():
+        if member.tokens < 0:
+            raise ValueError("Token balance cannot be negative")
+
+        if member.strategy in ("A", "N"):
+            power[name] += member.tokens
+
+        elif member.strategy == "D":
+            target = member.delegate_to
+
+            if target is None or target not in members:
+                # Giả định của mô hình: không có đại diện
+                # hợp lệ thì quyền vẫn thuộc về chính mình.
+                power[name] += member.tokens
+            else:
+                power[target] += member.tokens
+
+        else:
+            raise ValueError(
+                f"Invalid strategy: {member.strategy}"
+            )
+
+    return power
+
 if __name__ == "__main__":
     members = {
         "A": Member("A", 10, "D", "D"),
