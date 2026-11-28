@@ -42,3 +42,8 @@ data/real/onchain/yam/history/checkpoint.json
 .env
 .env.*
 !.env.example
+
+
+# Generated ABM experiment outputs
+data/simulated/
+outputs/
