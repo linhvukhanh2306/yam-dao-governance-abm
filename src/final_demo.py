@@ -1,3 +1,4 @@
+from src.liquid_collusion import run_liquid_collusion
 
 import csv
 import json
@@ -217,6 +218,27 @@ def main():
         )
 
     assert len(rows) == 90
+
+
+    # Liquid Delegation demonstration
+    print("\n=== LIQUID DELEGATION DEMO ===")
+
+    liquid_history = run_liquid_collusion(
+        rounds=10,
+        coalition_members={"A", "C"},
+        threshold=0.5,
+    )
+
+    for row in liquid_history:
+        print(
+            f"Round {row['round']:02d}"
+            f" | Turnout={row['turnout']:.4f}"
+            f" | HHI={row['hhi']:.4f}"
+            f" | Coalition={row['coalition_share']:.4f}"
+            f" | CollusionAdv={row['collusion_advantage']:.2f}"
+        )
+
+    print("LIQUID DEMO PASS")
 
     print("\n=== DEMO OUTPUT ===")
     print("Total scenarios:", len(summaries))
