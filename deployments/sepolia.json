@@ -1,0 +1,14 @@
+﻿{
+  "network": "Ethereum Sepolia",
+  "chain_id": 11155111,
+  "contract": "LiquidGovernance",
+  "contract_address": "0x8eb38cd7ed7f863d16154ec535d74cd589459222",
+  "deployer": "0xd3A9d092b227Af8CBF8e4153A8F2b707F54890E4",
+  "deployment_tx": "0x3d008ea27f0ab0233ae36a2de335c58c9c4c277df1c0ed5b59af186eadee4968",
+  "deployment_block": 12236400,
+  "deployment_fee_eth": 0.010217923615803133,
+  "registered_voters_verified": 1,
+  "voting_weight_verified": 100,
+  "environment": "Public testnet",
+  "notes": "ABM simulation runs off-chain in Python. This contract demonstrates on-chain governance functions."
+}
