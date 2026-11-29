@@ -53,3 +53,6 @@ outputs/
 *.py.bak_step514
 
 *.csv.bak_step531
+
+# Local backup files
+*.bak_step*

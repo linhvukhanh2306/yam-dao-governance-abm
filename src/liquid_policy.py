@@ -21,7 +21,34 @@ def apply_liquid_policy(members, preferences):
     for member in members.values():
         member.delegate_to = None
 
-    # Luu cac canh da duoc chap nhan.
+    # Precompute nodes that can reach an Active agent.
+    # Only Delegate agents can forward voting power.
+    reverse_edges = {name: [] for name in members}
+
+    for source, member in members.items():
+        if member.strategy != "D":
+            continue
+
+        for target in preferences.get(source, []):
+            if target in members and target != source:
+                reverse_edges[target].append(source)
+
+    reachable = {
+        name for name, member in members.items()
+        if member.strategy == "A"
+    }
+
+    stack = list(reachable)
+
+    while stack:
+        target = stack.pop()
+
+        for source in reverse_edges[target]:
+            if source not in reachable:
+                reachable.add(source)
+                stack.append(source)
+
+    # Keep the existing preference-based search.
     accepted = {}
 
     def find_path(name, visiting):
@@ -39,6 +66,10 @@ def apply_liquid_policy(members, preferences):
             return None
 
         member = members[name]
+
+        # No valid delegation path can end at Active.
+        if name not in reachable:
+            return None
 
         if member.strategy == "A":
             return []
