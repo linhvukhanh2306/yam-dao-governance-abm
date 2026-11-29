@@ -742,6 +742,72 @@ with tab5:
     else:
         st.warning("Chưa có dữ liệu NetworkX.")
 
+
+    st.divider()
+    st.subheader("5. Phân phối quyền biểu quyết")
+
+    power_df = load_csv(
+        SIMULATED / "integrated_network_power.csv"
+    )
+
+    if not power_df.empty:
+
+        distribution = st.selectbox(
+            "Phân phối ban đầu",
+            power_df["distribution"].unique(),
+            key="power_distribution",
+        )
+
+        selected_power = power_df[
+            power_df["distribution"] == distribution
+        ].sort_values("round")
+
+        last = selected_power.iloc[-1]
+
+        a, b, c, d = st.columns(4)
+
+        a.metric("Voting Power", f"{last['total_power']:,.0f}")
+        b.metric("Gini", f"{last['gini']:.4f}")
+        c.metric("HHI", f"{last['hhi']:.4f}")
+        d.metric("Top 1 Share", f"{last['top1_share']:.2%}")
+
+        st.write("**Gini, HHI & Top 1 Share**")
+
+        st.line_chart(
+            selected_power.set_index("round")[
+                ["gini", "hhi", "top1_share"]
+            ]
+        )
+
+        st.write("**Voting Power A/D/C**")
+
+        st.line_chart(
+            selected_power.set_index("round")[
+                ["power_A", "power_D", "power_C"]
+            ]
+        )
+
+        st.write("**Delegation Links**")
+
+        st.line_chart(
+            selected_power.set_index("round")[
+                "delegation_edges"
+            ]
+        )
+
+        with st.expander("Dữ liệu chi tiết"):
+            st.dataframe(
+                selected_power,
+                hide_index=True,
+            )
+
+        st.caption(
+            "Synthetic agents and hypothetical delegation network."
+        )
+
+    else:
+        st.warning("Missing integrated network power data.")
+
 st.divider()
 st.caption(
     "DAO Governance Simulation | "

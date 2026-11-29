@@ -20,6 +20,7 @@ def run_dynamic_network(
     rounds=1000,
     seed=42,
     config=None,
+    record_states=False,
 ):
     if agents < 3:
         raise ValueError("At least 3 agents required")
@@ -77,8 +78,19 @@ def run_dynamic_network(
             ),
         })
 
+        if record_states:
+            history[-1]["agent_strategies"] = (
+                strategies.tolist()
+            )
+
+            history[-1]["network_edges"] = [
+                (int(u), int(v))
+                for u, v in graph.edges()
+            ]
+
         if step == rounds:
             break
+        
 
         # Synchronous strategy update.
         next_strategies = strategies.copy()
