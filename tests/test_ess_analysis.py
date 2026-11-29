@@ -85,12 +85,14 @@ def test_high_collusion_strict_ess():
     assert result["ess_status"] == "strict_ESS"
 
 
-def test_delegation_inconclusive():
+def test_delegation_not_ess():
     result = analyze_equilibrium(
         [0, 1, 0],
         EvolutionConfig(),
     )
 
+    assert result["nash"]
+    assert result["ess_status"] == "not_ESS"
     assert result["stability"] == "inconclusive"
 
 

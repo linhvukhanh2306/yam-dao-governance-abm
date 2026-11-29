@@ -134,10 +134,33 @@ def analyze_equilibrium(shares, config):
 
     if strict_ess:
         ess_status = "strict_ESS"
+
     elif not is_nash or stability == "unstable":
         ess_status = "not_ESS"
+
     else:
         ess_status = "not_determined"
+
+        if len(support) == 1:
+            resident = support[0]
+
+            for mutant in outsiders:
+                if abs(payoffs[mutant] - mean) <= TOL:
+
+                    mutant_state = np.eye(3)[mutant]
+
+                    mutant_payoffs = (
+                        calculate_evolution_payoffs(
+                            mutant_state, config
+                        )
+                    )
+
+                    if (
+                        mutant_payoffs[resident]
+                        <= mutant_payoffs[mutant] + TOL
+                    ):
+                        ess_status = "not_ESS"
+                        break
 
     return {
         "equilibrium": "+".join(
