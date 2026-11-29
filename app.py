@@ -98,7 +98,7 @@ with tab1:
         st.dataframe(
             overview,
             hide_index=True,
-            use_container_width=True,
+            width="stretch",
         )
 
         st.bar_chart(
@@ -134,7 +134,7 @@ with tab2:
         st.dataframe(
             metrics[available],
             hide_index=True,
-            use_container_width=True,
+            width="stretch",
         )
 
         if "hhi" in metrics.columns:
@@ -172,7 +172,7 @@ with tab2:
         st.dataframe(
             delegations,
             hide_index=True,
-            use_container_width=True,
+            width="stretch",
         )
 
     st.caption(
@@ -225,7 +225,7 @@ with tab3:
         st.dataframe(
             strategies,
             hide_index=True,
-            use_container_width=True,
+            width="stretch",
         )
 
         st.write(
@@ -282,7 +282,7 @@ with tab3:
                 st.dataframe(
                     subset,
                     hide_index=True,
-                    use_container_width=True,
+                    width="stretch",
                 )
     else:
         st.warning("Chưa có dữ liệu kịch bản.")
@@ -328,7 +328,7 @@ with tab4:
         st.dataframe(
             grouped,
             hide_index=True,
-            use_container_width=True,
+            width="stretch",
         )
 
         st.subheader("Tỷ lệ cấu hình turnout bằng 0")
@@ -381,7 +381,7 @@ with tab4:
                     vmin=0,
                     vmax=100,
                 ),
-            use_container_width=True,
+            width="stretch",
             height=400,
         )
 
@@ -444,7 +444,7 @@ with tab4:
                     ]
                 ],
                 hide_index=True,
-                use_container_width=True,
+                width="stretch",
             )
 
 
@@ -468,9 +468,52 @@ with tab4:
             experiment_df["scenario"] == "YAM_REFERENCE"
         ].copy()
 
+        numeric_fields = [
+            "initial_gini",
+            "turnout",
+            "hhi",
+            "top1",
+        ]
+
+        invalid_fields = []
+
+        for field in numeric_fields:
+            if field not in experiment_df.columns:
+                invalid_fields.append(field)
+                continue
+
+            values = pd.to_numeric(
+                experiment_df[field],
+                errors="coerce",
+            )
+
+            if (
+                values.isna().any()
+                or not values.between(0, 1).all()
+            ):
+                invalid_fields.append(field)
+            else:
+                experiment_df[field] = values.astype(float)
+
         if uniform_df.empty or yam_df.empty:
-            st.warning("Thi\u1ebfu d\u1eef li\u1ec7u \u0111\u1ed1i ch\u1ee9ng.")
+            st.warning(
+                "Missing comparison data."
+            )
+        elif invalid_fields:
+            st.warning(
+                "Invalid experiment data in: "
+                + ", ".join(invalid_fields)
+                + ". Check the CSV before analysis."
+            )
         else:
+            uniform_df = experiment_df[
+                experiment_df["scenario"] == "UNIFORM"
+            ].copy()
+
+            yam_df = experiment_df[
+                experiment_df["scenario"] == "YAM_REFERENCE"
+            ].copy()
+
             baseline_hhi = float(uniform_df["hhi"].iloc[0])
 
             higher = int(
@@ -557,7 +600,7 @@ with tab4:
             st.dataframe(
                 comparison,
                 hide_index=True,
-                use_container_width=True,
+                width="stretch",
             )
 
             st.caption(
