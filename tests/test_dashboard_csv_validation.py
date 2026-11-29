@@ -1,4 +1,4 @@
-﻿from pathlib import Path
+from pathlib import Path
 
 import pandas as pd
 from streamlit.testing.v1 import AppTest
@@ -69,7 +69,7 @@ def assert_invalid_hhi_warning(app):
         str(error) for error in app.exception
     ]
 
-    assert len(app.tabs) == 4
+    assert len(app.tabs) == 5
 
     warnings = [
         str(item.value)

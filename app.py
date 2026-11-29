@@ -55,11 +55,12 @@ robustness = load_csv(
     SIMULATED / "exhaustive_order_robustness.csv"
 )
 
-tab1, tab2, tab3, tab4 = st.tabs([
+tab1, tab2, tab3, tab4, tab5 = st.tabs([
     "📊 Tổng quan",
     "🗳️ Dữ liệu Yam DAO",
     "🔄 Mô phỏng ABM",
     "📈 Phân tích độ nhạy",
+    "📐 Mô hình tiến hóa",
 ])
 
 with tab1:
@@ -612,6 +613,134 @@ with tab4:
             )
     else:
         st.info("Ch\u01b0a c\u00f3 file th\u1ef1c nghi\u1ec7m Yam DAO.")
+
+
+with tab5:
+    st.header("Mô hình tiến hóa")
+
+    st.info(
+        "Kết quả thực nghiệm giả định, "
+        "không phải kết quả quan sát trên blockchain."
+    )
+
+    evolution = load_csv(
+        SIMULATED / "replicator_dynamics_results.csv"
+    )
+
+    ess = load_csv(
+        SIMULATED / "ess_analysis_results.csv"
+    )
+
+    network = load_csv(
+        SIMULATED / "network_1000_rounds.csv"
+    )
+
+    st.subheader("1. Replicator Dynamics")
+
+    if not evolution.empty:
+        scenario = st.selectbox(
+            "Kịch bản",
+            evolution["scenario"].unique(),
+            key="evolution_scenario",
+        )
+
+        selected = evolution[
+            evolution["scenario"] == scenario
+        ].sort_values("time")
+
+        st.line_chart(
+            selected.set_index("time")[
+                ["share_A", "share_D", "share_C"]
+            ],
+            x_label="Thời gian mô phỏng",
+            y_label="Tỷ trọng chiến lược",
+        )
+
+        with st.expander("Dữ liệu mô phỏng"):
+            st.dataframe(selected, hide_index=True)
+    else:
+        st.warning("Chưa có dữ liệu Replicator Dynamics.")
+
+    st.divider()
+    st.subheader("2. Kết quả phân tích ESS")
+
+    if not ess.empty:
+        st.metric("Số điểm cân bằng", len(ess))
+        st.dataframe(ess, hide_index=True)
+    else:
+        st.warning("Chưa có dữ liệu ESS.")
+
+    st.divider()
+    st.subheader("3. Mô phỏng 1.000 vòng")
+
+    st.caption("Mô hình mạng cố định gồm 5 Agent.")
+
+    if not network.empty:
+        st.metric(
+            "Số vòng mô phỏng",
+            int(network["round"].max()),
+        )
+
+        st.line_chart(
+            network.set_index("round")[
+                ["share_A", "share_D", "share_N"]
+            ],
+            x_label="Vòng mô phỏng",
+            y_label="Tỷ trọng chiến lược",
+        )
+
+        with st.expander("Dữ liệu từng vòng"):
+            st.dataframe(network, hide_index=True)
+    else:
+        st.warning("Chưa có dữ liệu mô phỏng.")
+
+
+
+    st.divider()
+    st.subheader("4. Mô phỏng mạng động NetworkX")
+
+    st.caption(
+        "Mạng tương tác giả lập Watts-Strogatz, "
+        "không phải mạng ủy quyền thực tế."
+    )
+
+    dynamic = load_csv(
+        SIMULATED / "dynamic_network_results.csv"
+    )
+
+    if not dynamic.empty:
+        a, b, c, d = st.columns(4)
+
+        a.metric("Số Agent", int(dynamic["agents"].iloc[0]))
+        b.metric("Số vòng", int(dynamic["round"].max()))
+        c.metric("Số liên kết", int(dynamic["edges"].iloc[-1]))
+        d.metric(
+            "Clustering cuối",
+            f"{dynamic['clustering'].iloc[-1]:.4f}",
+        )
+
+        st.write("**Diễn biến chiến lược A/D/C**")
+
+        st.line_chart(
+            dynamic.set_index("round")[
+                ["share_A", "share_D", "share_C"]
+            ],
+            x_label="Vòng mô phỏng",
+            y_label="Tỷ trọng chiến lược",
+        )
+
+        st.write("**Sự thay đổi cấu trúc mạng lưới**")
+
+        st.line_chart(
+            dynamic.set_index("round")["clustering"],
+            x_label="Vòng mô phỏng",
+            y_label="Clustering coefficient",
+        )
+
+        with st.expander("Dữ liệu mạng động"):
+            st.dataframe(dynamic, hide_index=True)
+    else:
+        st.warning("Chưa có dữ liệu NetworkX.")
 
 st.divider()
 st.caption(
